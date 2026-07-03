@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stacy · Reel Posting Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#16233f; --navy-soft:#20335c; --gold:#c79a3b; --gold-deep:#a87f25;
+    --cream:#f7f3ea; --card:#fffdf8; --ink:#2a3040; --muted:#6b7080; --line:#e7ddc8;
+    --yt:#d9433b; --yt-deep:#b8352e; --yt-soft:#fbe7e5;
+    --meta:#3b6fc7; --meta-deep:#2f5aa8; --meta-soft:#e7eefb;
+    --green:#2f9e6b; --green-deep:#25855a;
+    --shadow:0 18px 50px -20px rgba(22,35,63,.40); --shadow-sm:0 6px 18px -10px rgba(22,35,63,.30);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Outfit",system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1100px 480px at 85% -12%,rgba(199,154,59,.12),transparent 60%),var(--cream);
+    color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 20px 80px}
+
+  .cal-head{display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+  .brand-tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+  .brand-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(199,154,59,.18)}
+  .cal-title{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(26px,4.5vw,38px);color:var(--navy);margin:2px 0 0;letter-spacing:-.01em}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .arrow{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:18px;cursor:pointer;display:grid;place-items:center;transition:all .15s;box-shadow:var(--shadow-sm)}
+  .arrow:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-1px)}
+  .today-btn{font-family:"Outfit";font-weight:600;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--navy);padding:0 16px;height:42px;border-radius:12px;cursor:pointer;transition:all .15s;box-shadow:var(--shadow-sm)}
+  .today-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+
+  .cal-shell{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+  .weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:8px}
+  .weekdays span{text-align:center;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding:4px 0}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .day{min-height:92px;border:1px solid var(--line);border-radius:14px;background:#fffefb;padding:8px 9px;transition:all .15s;display:flex;flex-direction:column;gap:6px;position:relative}
+  .day.has{cursor:pointer}
+  .day.has:hover{border-color:var(--gold);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+  .day.blank{background:transparent;border:1px dashed #ece3cf}
+  .day .num{font-weight:600;font-size:14px;color:var(--ink)}
+  .day.today{border-color:var(--gold);background:linear-gradient(180deg,#fdf4dd,#fffefb);box-shadow:0 0 0 2px rgba(199,154,59,.35)}
+  .day.today .num{background:var(--gold);color:var(--navy);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+  .rpill{margin-top:auto;font-size:11px;font-weight:700;line-height:1.15;padding:5px 7px;border-radius:9px;background:var(--navy);color:#fff}
+  .rpill .sub{display:block;font-weight:500;opacity:.8;font-size:10px}
+  .rpill.done{background:var(--green)}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(22,35,63,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:34px 14px;overflow-y:auto}
+  .overlay.hidden{display:none}
+  .modal{background:var(--cream);width:100%;max-width:720px;border-radius:22px;box-shadow:var(--shadow);overflow:hidden;animation:pop .18s ease-out}
+  @keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+  .modal-head{background:linear-gradient(135deg,var(--navy),var(--navy-soft));color:#fff;padding:20px 22px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+  .modal-head::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(199,154,59,.35),transparent 70%);border-radius:50%}
+  .mh-t{position:relative;z-index:1}
+  .mh-t .dow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .mh-t .full{font-family:"Fraunces",serif;font-size:23px;font-weight:600;margin-top:2px}
+  .modal-close{margin-left:auto;position:relative;z-index:1;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:all .15s}
+  .modal-close:hover{background:#fff;color:var(--navy)}
+  .modal-body{padding:20px 22px 26px;display:flex;flex-direction:column;gap:18px}
+
+  /* reel header row */
+  .reel-top{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .poster{width:120px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;flex:0 0 auto;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .poster img{width:100%;height:100%;object-fit:cover;display:block}
+  .reel-meta{flex:1;min-width:200px}
+  .reel-name{font-family:"Fraunces",serif;font-size:20px;font-weight:600;color:var(--navy);margin:0 0 2px}
+  .reel-tagline{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .dlrow{display:flex;flex-wrap:wrap;gap:8px}
+  .dl{font-family:"Outfit";font-weight:600;font-size:13px;border-radius:9px;padding:9px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:all .15s;border:1px solid var(--line)}
+  .dl.vid{background:var(--green);color:#fff;border-color:var(--green)}
+  .dl.vid:hover{background:var(--green-deep)}
+  .dl.thumb{background:#fff;color:var(--navy)}
+  .dl.thumb:hover{background:var(--gold);border-color:var(--gold)}
+
+  /* platform accordions */
+  details.plat{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:var(--shadow-sm);border-left:5px solid var(--line)}
+  details.plat.yt{border-left-color:var(--yt)}
+  details.plat.meta{border-left-color:var(--meta)}
+  details.plat.story{border-left-color:#8fb0e6}
+  details.plat>summary{list-style:none;cursor:pointer;padding:13px 15px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:var(--navy);background:#fffaf0}
+  details.plat.yt>summary{background:#fdf1f0}
+  details.plat.meta>summary,details.plat.story>summary{background:#f1f5fc}
+  details.plat>summary::-webkit-details-marker{display:none}
+  .chev{margin-left:auto;transition:transform .2s;color:var(--muted)}
+  details.plat[open] .chev{transform:rotate(90deg)}
+  .plat-ic{font-size:16px}
+  .posted-tag{font-size:11px;font-weight:700;color:var(--green-deep);background:#e6f5ee;border:1px solid #bfe6d3;border-radius:999px;padding:2px 8px;display:none}
+  .plat.is-done .posted-tag{display:inline-block}
+  .plat-body{padding:14px 15px;display:flex;flex-direction:column;gap:12px}
+
+  .copyblk{border:1px solid var(--line);border-radius:10px;background:#fffefb;overflow:hidden}
+  .copyblk-head{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#fbf7ee;border-bottom:1px solid #f0e9d6}
+  .copyblk-head .lbl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
+  .copyblk-head .cnt{font-size:10.5px;color:var(--muted);margin-left:6px}
+  .copybtn{margin-left:auto;font-family:"Outfit";font-weight:600;font-size:11.5px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:7px;padding:5px 10px;cursor:pointer;transition:all .15s}
+  .copybtn:hover{background:var(--gold);border-color:var(--gold)}
+  .copybtn.done{background:var(--green);color:#fff;border-color:var(--green)}
+  .copyval{margin:0;padding:10px;font-family:"Outfit";font-size:12.5px;color:var(--ink);white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto}
+
+  .steps{margin:2px 0 0;padding:0;list-style:none;counter-reset:s}
+  .steps li{position:relative;padding:5px 0 5px 30px;font-size:13px;color:var(--ink);border-top:1px dashed #efe7d3}
+  .steps li:first-child{border-top:none}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+  .tip{font-size:12.5px;color:var(--gold-deep);background:#fdf6e4;border:1px solid #efe0bd;border-radius:9px;padding:8px 11px}
+  .tip b{color:var(--gold-deep)}
+  .plat-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .openbtn{font-family:"Outfit";font-weight:600;font-size:12.5px;border-radius:9px;padding:8px 13px;text-decoration:none;color:#fff;transition:filter .15s}
+  .openbtn:hover{filter:brightness(1.07)}
+  .openbtn.yt{background:var(--yt)}
+  .openbtn.meta{background:var(--meta)}
+  .mark{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--navy);cursor:pointer;user-select:none}
+  .mark input{width:17px;height:17px;accent-color:var(--green);cursor:pointer}
+
+  .footer-note{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+  .footer-note b{color:var(--gold-deep);font-weight:600}
+  @media(max-width:560px){.day{min-height:70px}.rpill{font-size:10px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="cal-head">
+      <div>
+        <span class="brand-tag"><span class="dot"></span>MAT Digital · Stacy</span>
+        <h1 class="cal-title" id="calTitle">Month</h1>
+      </div>
+      <div class="nav-right">
+        <button class="today-btn" id="todayBtn">Today</button>
+        <button class="arrow" id="prevBtn" aria-label="Previous month">‹</button>
+        <button class="arrow" id="nextBtn" aria-label="Next month">›</button>
+      </div>
+    </div>
+
+    <div class="cal-shell">
+      <div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <p class="footer-note">Tap a highlighted day to open its reel · downloads, captions & step-by-step posting · <b>MAT Digital</b></p>
+  </div>
+
+  <div class="overlay hidden" id="overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="mh-t"><div class="dow" id="mDow"></div><div class="full" id="mFull"></div></div>
+        <button class="modal-close" id="mClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+<script>
+/* ================= REEL DATA (from Google Drive · Stacy Realtor / Clips / Clips 1) ================= */
+const DRIVE = id => "https://drive.google.com/uc?export=download&id=" + id;   // download
+const THUMB = id => "https://drive.google.com/thumbnail?id=" + id + "&sz=w400"; // preview image
+const VIEW  = id => "https://drive.google.com/file/d/" + id + "/view";        // open in Drive
+
+const CONTACT = "\n\n📲 Call/text: 678.858.0769\n📧 stacycragg@keyes.com\n🌐 stacycragg.com";
+
+const REELS = [
+  {
+    date:"2026-07-02", name:"Reel 1 — It Just Felt Like Home",
+    tagline:"The emotional one: liking a place vs. truly feeling at home.",
+    reelId:"1rGsWu2CLZsY9EO0pwtTRmBqKqpl6Eoqz", thumbId:"1Of5h8DbKz-mpHlJzzv4uloHduco7bTYz",
+    ytTitle:"The Moment We Knew Jupiter, FL Was Home 🌅 #Shorts",
+    desc:"There's a huge difference between liking a place and feeling at home. Jupiter, FL is where we could finally picture our future — creating traditions, settling in, and knowing we'd found it. 🌴 Thinking about moving to Jupiter or Northern Palm Beach County? I'd love to be your resource."+CONTACT+"\n\n#JupiterFlorida #MovingToFlorida #JupiterFL #NorthernPalmBeachCounty #FloridaLifestyle #MovingToJupiter #FloridaRealEstate",
+    tags:"Jupiter Florida, moving to Jupiter Florida, living in Jupiter Florida, why we chose Jupiter, Jupiter FL real estate, moving to Florida, relocating to Florida, Northern Palm Beach County, best places to live in Florida, Florida lifestyle",
+    story:"New reel is live 👀 “The moment we knew Jupiter was home” — tap to watch."
+  },
+  {
+    date:"2026-07-05", name:"Reel 2 — The Pace Just Felt Different",
+    tagline:"Lifestyle: boats on a Tuesday, the dog beach, the relaxed pace.",
+    reelId:"1WLpItMF3BdjJxYDu63j-YZT1g7hVvE8r", thumbId:"1ikmZYrX4N3xv45jWCCmI_Gc70yonoZnL",
+    ytTitle:"Why Jupiter, FL's Pace Just Feels Different 🚤 #Shorts",
+    desc:"Boats on the water on a random Tuesday, families out enjoying it, and one of the best dog beaches in the country. 🐾 Jupiter isn't sleepy — the pace here just feels different, and that's exactly what won us over. Thinking about Jupiter, Tequesta, or Palm Beach Gardens?"+CONTACT+"\n\n#JupiterFlorida #MovingToFlorida #JupiterFL #FloridaLifestyle #PalmBeachCounty #DogBeach #FloridaRelocation",
+    tags:"Jupiter Florida, moving to Jupiter Florida, Jupiter FL lifestyle, dog beach Jupiter, living in Jupiter Florida, Palm Beach County, Tequesta Florida, Palm Beach Gardens, best places to live in Florida, Florida relocation",
+    story:"New reel 👀 Why Jupiter's pace just feels different — boats, beaches & a random Tuesday. Watch it."
+  },
+  {
+    date:"2026-07-08", name:"Reel 3 — Would We Choose Jupiter Again?",
+    tagline:"The payoff: would we do it again? The honest answer.",
+    reelId:"1Id-P-ocNrgoTKnjGDKEY1jqHSWA6slMw", thumbId:"1VwKy80L_3OjOqNOHYl3czd3XgDzYBlK8",
+    ytTitle:"Would We Choose Jupiter, FL Again? (Honest Answer) 🌴 #Shorts",
+    desc:"Would we choose Jupiter again? You better believe it — not because it's perfect, but because it just feels like home. It's the sense of community and lifestyle we'd been searching for all along. If you're considering Jupiter, Tequesta, or anywhere in Northern Palm Beach County, I'd love to be your resource."+CONTACT+"\n\n#JupiterFlorida #MovingToFlorida #JupiterFL #NorthernPalmBeachCounty #FloridaRealEstate #WhyJupiter",
+    tags:"Jupiter Florida, would we choose Jupiter again, moving to Jupiter Florida, living in Jupiter Florida, Jupiter FL real estate, Northern Palm Beach County, relocating to Florida, best places to live in Florida, Tequesta Florida, Florida lifestyle",
+    story:"New reel 👀 Would we choose Jupiter again? The honest answer — watch it."
+  },
+  {
+    date:"2026-07-11", name:"Reel 4 — The People Use Where They Live",
+    tagline:"Everyday outdoor lifestyle: the beach isn't just for vacation.",
+    reelId:"1vwGx_zo3LiywhVga5mHbp3jOh8qVwgPZ", thumbId:"1KMaAlqVWYiqSP5BneQ8tfhL21MfGVQIS",
+    ytTitle:"In Jupiter, People Actually USE Where They Live 🌊 #Shorts",
+    desc:"In Jupiter, the beach isn't something you save for vacation and the waterfront restaurants aren't just for special occasions — it's a random Wednesday. 🌅 Weekends mean boating, farmers markets, and live music, and that everyday energy is contagious. If Jupiter or Northern Palm Beach County is on your radar, let's talk."+CONTACT+"\n\n#JupiterFlorida #MovingToFlorida #JupiterFL #FloridaLifestyle #NorthernPalmBeach #OutdoorLifestyle",
+    tags:"Jupiter Florida, living in Jupiter Florida, moving to Jupiter Florida, Jupiter lifestyle, Northern Palm Beach County, Jupiter FL real estate, outdoor lifestyle Florida, best places to live in Florida, waterfront living Florida, relocating to Florida",
+    story:"New reel 👀 In Jupiter, people actually USE where they live — watch what everyday life looks like."
+  }
+];
+const REEL_BY_DATE = Object.fromEntries(REELS.map(r => [r.date, r]));
+
+/* ================= posting steps ================= */
+const STEPS = {
+  yt: {
+    open:{label:"Open YouTube Studio ↗", url:"https://studio.youtube.com/"},
+    steps:[
+      "Open YouTube Studio and sign in to Stacy's channel.",
+      "Create → Upload videos → drop in the reel you downloaded above.",
+      "Paste the Title (keep the #Shorts) and the Description.",
+      "Under “Show more,” paste the Tags.",
+      "Audience: “No, it's not made for kids.”",
+      "Visibility → Public → Publish."
+    ],
+    tip:"Vertical + under 3 min = auto-Short. Best time to post: ~11 AM or ~6–7 PM ET, and reply to the first comments fast — it boosts reach."
+  },
+  reel: {
+    open:{label:"Open Meta Business Suite ↗", url:"https://business.facebook.com/latest/composer"},
+    steps:[
+      "Open Meta Business Suite and make sure Stacy's Facebook Page + Instagram are selected.",
+      "Create reel → upload the reel you downloaded above.",
+      "Paste the caption below.",
+      "Toggle BOTH Instagram and Facebook ON so it posts to both at once.",
+      "Publish now."
+    ],
+    tip:"Phone alternative: Instagram app → + → Reel → pick the video → paste caption → turn on “Also share to Facebook.” One file covers IG + FB."
+  },
+  story: {
+    open:{label:"Open Meta Business Suite ↗", url:"https://business.facebook.com/latest/composer"},
+    steps:[
+      "Meta Business Suite → Create story → upload the reel (or a short teaser clip of it).",
+      "Add a “New reel is live 👀” text sticker; on Instagram add a link / “see more” sticker pointing to the reel.",
+      "Share to BOTH Instagram and Facebook stories."
+    ],
+    tip:"Post the story right after the reel to drive the first wave of views. Stories disappear in 24 hours."
+  }
+};
+
+/* ================= posted-tracking (localStorage) ================= */
+const LS="stacyHub.posted.v1";
+let posted = (()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}})();
+function isDone(date,p){return !!(posted[date]&&posted[date][p])}
+function setDone(date,p,v){posted[date]=posted[date]||{};posted[date][p]=v;try{localStorage.setItem(LS,JSON.stringify(posted))}catch(e){}}
+function dayAllDone(date){return ["yt","reel","story"].every(p=>isDone(date,p))}
+
+/* ================= calendar ================= */
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const pad=n=>n<10?"0"+n:""+n;
+const keyOf=(y,m,d)=>y+"-"+pad(m+1)+"-"+pad(d);
+const NOW=new Date();
+const TODAY_KEY=keyOf(NOW.getFullYear(),NOW.getMonth(),NOW.getDate());
+let viewY=NOW.getFullYear(), viewM=NOW.getMonth();
+const grid=document.getElementById("grid"), calTitle=document.getElementById("calTitle");
+
+function renderCalendar(){
+  calTitle.textContent=MONTHS[viewM]+" "+viewY;
+  const firstDow=new Date(viewY,viewM,1).getDay();
+  const dim=new Date(viewY,viewM+1,0).getDate();
+  let html="";
+  for(let i=0;i<firstDow;i++) html+='<div class="day blank"></div>';
+  for(let d=1;d<=dim;d++){
+    const key=keyOf(viewY,viewM,d);
+    const r=REEL_BY_DATE[key];
+    let pill="";
+    if(r){ const done=dayAllDone(key);
+      pill=`<div class="rpill${done?' done':''}">${done?'✓ ':''}${esc(r.name.split(' — ')[0])}<span class="sub">${esc(r.name.split(' — ')[1]||'')}</span></div>`; }
+    html+=`<div class="day${key===TODAY_KEY?' today':''}${r?' has':''}" data-key="${key}"><span class="num">${d}</span>${pill}</div>`;
+  }
+  const total=firstDow+dim, trail=(7-(total%7))%7;
+  for(let i=0;i<trail;i++) html+='<div class="day blank"></div>';
+  grid.innerHTML=html;
+  grid.querySelectorAll(".day.has").forEach(el=>el.addEventListener("click",()=>openDay(el.dataset.key)));
+}
+document.getElementById("prevBtn").onclick=()=>{if(--viewM<0){viewM=11;viewY--}renderCalendar()};
+document.getElementById("nextBtn").onclick=()=>{if(++viewM>11){viewM=0;viewY++}renderCalendar()};
+document.getElementById("todayBtn").onclick=()=>{viewY=NOW.getFullYear();viewM=NOW.getMonth();renderCalendar()};
+
+/* ================= modal ================= */
+const overlay=document.getElementById("overlay"), modalBody=document.getElementById("modalBody");
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function closeDay(){overlay.classList.add("hidden");renderCalendar()}
+document.getElementById("mClose").onclick=closeDay;
+overlay.addEventListener("click",e=>{if(e.target===overlay)closeDay()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.classList.contains("hidden"))closeDay()});
+
+function copyBlk(label,val){
+  return `<div class="copyblk">
+    <div class="copyblk-head"><span class="lbl">${label}</span><span class="cnt">${val.length} chars</span>
+      <button class="copybtn" data-copy>📋 Copy</button></div>
+    <pre class="copyval">${esc(val)}</pre></div>`;
+}
+function stepsHtml(cfg){
+  return `<ul class="steps">${cfg.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+    <div class="tip">💡 <b>Best way:</b> ${esc(cfg.tip)}</div>`;
+}
+function platform(date,pkey,cls,ic,name,copyBlocks,cfg){
+  const done=isDone(date,pkey);
+  return `<details class="plat ${cls}${done?' is-done':''}" data-plat="${pkey}"${done?'':' open'}>
+    <summary><span class="plat-ic">${ic}</span>${name}<span class="posted-tag">✓ Posted</span><span class="chev">›</span></summary>
+    <div class="plat-body">
+      ${copyBlocks}
+      ${stepsHtml(cfg)}
+      <div class="plat-foot">
+        <a class="openbtn ${cls==='yt'?'yt':'meta'}" href="${cfg.open.url}" target="_blank" rel="noopener">${cfg.open.label}</a>
+        <label class="mark"><input type="checkbox" data-mark="${pkey}" ${done?'checked':''}/> Mark posted</label>
+      </div>
+    </div></details>`;
+}
+
+function openDay(key){
+  const r=REEL_BY_DATE[key]; if(!r) return;
+  const [y,m,d]=key.split("-").map(Number);
+  const dt=new Date(y,m-1,d);
+  document.getElementById("mDow").textContent=DOW[dt.getDay()];
+  document.getElementById("mFull").textContent=MONTHS[m-1]+" "+d+", "+y;
+
+  const top=`<div class="reel-top">
+    <div class="poster"><img src="${THUMB(r.thumbId)}" alt="" onerror="this.parentElement.style.display='none'"></div>
+    <div class="reel-meta">
+      <h2 class="reel-name">${esc(r.name)}</h2>
+      <div class="reel-tagline">${esc(r.tagline)}</div>
+      <div class="dlrow">
+        <a class="dl vid" href="${DRIVE(r.reelId)}" target="_blank" rel="noopener">⬇ Download reel</a>
+        <a class="dl thumb" href="${DRIVE(r.thumbId)}" target="_blank" rel="noopener">⬇ Thumbnail</a>
+        <a class="dl thumb" href="${VIEW(r.reelId)}" target="_blank" rel="noopener">▶ Preview</a>
+      </div>
+    </div></div>`;
+
+  const yt=platform(key,"yt","yt","▶️","YouTube Short",
+      copyBlk("Title",r.ytTitle)+copyBlk("Description",r.desc)+copyBlk("Tags",r.tags), STEPS.yt);
+  const reel=platform(key,"reel","meta","🎞️","Instagram + Facebook Reel",
+      copyBlk("Caption",r.desc), STEPS.reel);
+  const story=platform(key,"story","story","📖","Instagram + Facebook Story",
+      copyBlk("Story text",r.story), STEPS.story);
+
+  modalBody.innerHTML=top+yt+reel+story;
+
+  // wire copy buttons
+  modalBody.querySelectorAll("[data-copy]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const txt=btn.closest(".copyblk").querySelector(".copyval").textContent;
+      const done=()=>{btn.textContent="✓ Copied";btn.classList.add("done");setTimeout(()=>{btn.textContent="📋 Copy";btn.classList.remove("done")},1400)};
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done));
+      else fallback(txt,done);
+    });
+  });
+  // wire mark-posted
+  modalBody.querySelectorAll("[data-mark]").forEach(cb=>{
+    cb.addEventListener("change",()=>{
+      const p=cb.dataset.mark; setDone(key,p,cb.checked);
+      const det=cb.closest(".plat"); det.classList.toggle("is-done",cb.checked);
+    });
+  });
+  overlay.classList.remove("hidden");
+}
+function fallback(text,cb){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");cb()}catch(e){}document.body.removeChild(ta)}
+
+renderCalendar();
+</script>
+</body>
+</html>
