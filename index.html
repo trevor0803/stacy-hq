@@ -159,6 +159,7 @@ const THUMB = id => "https://drive.google.com/thumbnail?id=" + id + "&sz=w400"; 
 const VIEW  = id => "https://drive.google.com/file/d/" + id + "/view";        // open in Drive
 
 const CONTACT = "\n\n📲 Call/text: 678.858.0769\n📧 stacycragg@keyes.com\n🌐 stacycragg.com";
+const LONG_VIDEO = "https://youtu.be/_2gveGRJ7_M"; // full-length video the Shorts are clipped from
 
 const REELS = [
   {
@@ -209,7 +210,7 @@ const STEPS = {
       "Create → Upload videos → drop in the reel you downloaded above. (There's no separate 'Short' option — a vertical video under 3 minutes automatically becomes a Short.)",
       "Paste the Title and the Description.",
       "Under “Show more,” paste the Tags.",
-      "Under “Related video,” select the full-length Jupiter video (the one these Shorts are clipped from) — it shows as a link on the Short and sends viewers to the long video.",
+      "After publishing: add a comment with the full-video link (https://youtu.be/_2gveGRJ7_M) and pin it — the Description also ends with this link.",
       "Audience: “No, it's not made for kids.”",
       "Visibility → Public → Publish."
     ],
@@ -329,7 +330,7 @@ function openDay(key){
     </div></div>`;
 
   const yt=platform(key,"yt","yt","▶️","YouTube Short",
-      copyBlk("Title",r.ytTitle)+copyBlk("Description",r.desc)+copyBlk("Tags",r.tags), STEPS.yt);
+      copyBlk("Title",r.ytTitle)+copyBlk("Description",r.desc+"\n\n▶ Watch the full video: "+LONG_VIDEO)+copyBlk("Tags",r.tags), STEPS.yt);
   const reel=platform(key,"reel","meta","🎞️","Instagram + Facebook Reel",
       copyBlk("Caption",r.desc), STEPS.reel);
   const story=platform(key,"story","story","📖","Instagram + Facebook Story",
