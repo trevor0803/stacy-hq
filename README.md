@@ -16,7 +16,7 @@ Single static file — `index.html` (HTML + CSS + JS, no build step). Reel conte
 
 ## Video assets (Google Drive — MAT Digital drive)
 
-Folder: Stacy Realtor / Clips / Clips 1 (folder ID `1gt36k4GZ4CUdGCFhKV7a7krEFcPkKHwJ`).
+Folders: Stacy Realtor / Clips / Clips 1 (folder ID `1gt36k4GZ4CUdGCFhKV7a7krEFcPkKHwJ`) and Clips 2 (folder ID `1gE4W4klckRWYvqhY3ExNic54FQMDDqlm`).
 All files are shared "Anyone with the link – Viewer" so the site's download buttons work without a Google sign-in.
 
 | Reel | Post date | Video (ID) | Thumbnail (ID) |
@@ -25,6 +25,9 @@ All files are shared "Anyone with the link – Viewer" so the site's download bu
 | 2 — The Pace Just Felt Different | 2026-07-05 | `1WLpItMF3BdjJxYDu63j-YZT1g7hVvE8r` (36 MB) | `1ikmZYrX4N3xv45jWCCmI_Gc70yonoZnL` |
 | 3 — Would We Choose Jupiter Again? | 2026-07-08 | `1Id-P-ocNrgoTKnjGDKEY1jqHSWA6slMw` (19 MB) | `1VwKy80L_3OjOqNOHYl3czd3XgDzYBlK8` |
 | 4 — The People Use Where They Live | 2026-07-11 | `1vwGx_zo3LiywhVga5mHbp3jOh8qVwgPZ` (36 MB) | `1KMaAlqVWYiqSP5BneQ8tfhL21MfGVQIS` |
+| 5 — Moving to Jupiter | 2026-07-21 | `1aD1NMUu72B1LpRiiktKCEyi_XJB8wKjM` (39 MB) | `148bT3uEZy16lRPOigFFVuPcCkxR8Gi39` |
+| 6 — Never Bored in Jupiter | 2026-07-23 | `1gI7BJx-n7mWumJvi8H6SM0NPeTk1ltz-` (67 MB) | `1fDZ87qMjAw1aorjpqOV-btwiiDwrxyJB` |
+| 7 — Jupiter Is Worth It | 2026-07-28 | `11x2PaYg3O18DF-jnGUdITvhk-lpnCB_v` (32 MB) | `1-FKV5IuRQiKeU-qmRfxySRPi8FnDTdZg` |
 
 URL patterns (see `DRIVE`, `THUMB`, `VIEW` constants in `index.html`):
 
